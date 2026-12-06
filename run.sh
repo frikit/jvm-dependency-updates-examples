@@ -47,6 +47,21 @@ declared() {
 		| join("  ")' | LC_ALL=C sort
 }
 
+# The expected lines for the jvmup under test: a line ending in
+# "  since X.Y.Z" counts only from that release (always with --all).
+wanted() {
+	grep -v '^#' "$1" | while IFS= read -r line; do
+		case $line in
+		*"  since "*)
+			if $all || ! newer "${line##*  since }" "$installed"; then
+				printf '%s\n' "${line%  since *}"
+			fi
+			;;
+		*) printf '%s\n' "$line" ;;
+		esac
+	done
+}
+
 failed=""
 ran=0
 for name in "$@"; do
@@ -68,7 +83,7 @@ for name in "$@"; do
 	fi
 	if $update; then
 		{ [ -n "$since" ] && echo "# since $since"; cat "$actual"; } > "$expected"
-	elif ! grep -v '^#' "$expected" | diff -u - "$actual"; then
+	elif ! wanted "$expected" | diff -u - "$actual"; then
 		echo "   export differs from $expected"
 		failed="$failed $name"
 		rm -f "$actual"
@@ -78,7 +93,7 @@ for name in "$@"; do
 	report=$("$JVMUP" check "$dir" --format json --no-color) || [ $? -eq 1 ]
 	problems=$(printf '%s' "$report" | jq -r '.errors[], (.results[] | select(.status == "missing") | "missing: \(.dependency.group):\(.dependency.artifact):\(.dependency.version)")')
 	# Everything not marked unchecked in expected.txt must have been checked.
-	planned=$(grep -v '^#' "$expected" | awk -F'  ' '$3 == "unchecked" {print $1 "  " $2}' | LC_ALL=C sort -u)
+	planned=$(wanted "$expected" | awk -F'  ' '$3 == "unchecked" {print $1 "  " $2}' | LC_ALL=C sort -u)
 	found=$(printf '%s' "$report" | jq -r '.results[] | select(.status == "unchecked") | "\(.module)  \(.dependency.group):\(.dependency.artifact):\(.dependency.version)"' | LC_ALL=C sort -u)
 	extra=""
 	if [ -n "$found" ]; then
