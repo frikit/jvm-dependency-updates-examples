@@ -48,13 +48,19 @@ declared() {
 }
 
 # The expected lines for the jvmup under test: a line ending in
-# "  since X.Y.Z" counts only from that release (always with --all).
+# "  since X.Y.Z" counts only from that release (always with --all); a line
+# ending in "  until X.Y.Z" counts only before it (never with --all).
 wanted() {
 	grep -v '^#' "$1" | while IFS= read -r line; do
 		case $line in
 		*"  since "*)
 			if $all || ! newer "${line##*  since }" "$installed"; then
 				printf '%s\n' "${line%  since *}"
+			fi
+			;;
+		*"  until "*)
+			if ! $all && newer "${line##*  until }" "$installed"; then
+				printf '%s\n' "${line%  until *}"
 			fi
 			;;
 		*) printf '%s\n' "$line" ;;

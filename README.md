@@ -65,7 +65,8 @@ versions.
 * `# since X.Y.Z` in `expected.txt` skips the folder for older `jvmup`
   releases; `--all` runs it anyway.
 * A line ending in `  since X.Y.Z` is expected only from that release (and
-  with `--all`), for output that changes in a new release.
+  with `--all`); a line ending in `  until X.Y.Z` only before that release
+  (never with `--all`). Use them for output that changes in a new release.
   `--update` drops these markers, so add them back.
 * `./run.sh --update name` rewrites `expected.txt` after a deliberate
   change. Review the diff before committing it.
