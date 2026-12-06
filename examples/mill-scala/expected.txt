@@ -1,0 +1,10 @@
+# since 0.2.1
+app  com.fasterxml.jackson:jackson-bom:2.15.0  bom
+app  org.projectlombok:lombok:1.18.26  library
+app  org.slf4j:slf4j-api:1.7.36  library
+core  com.google.guava:guava:32.0.0-jre  library
+core  com.lihaoyi:os-lib_2.13:0.9.1  library
+core  org.typelevel:cats-core_2.13:2.9.0  library
+core.test  org.scalameta:munit_2.13:0.7.29  library
+mill-build  com.goyeau:mill-scalafix_mill1_3:0.6.0  plugin
+mill-build  com.lihaoyi:mill-dist:1.4.1  build

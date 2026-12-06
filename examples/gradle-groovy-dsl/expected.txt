@@ -1,0 +1,5 @@
+# since 0.2.1
+:  com.fasterxml.jackson:jackson-bom:2.15.0  bom
+:  com.github.ben-manes.versions:com.github.ben-manes.versions.gradle.plugin:0.52.0  plugin
+:  com.google.guava:guava:32.0.0-jre  library
+:  commons-io:commons-io:2.15.0  build

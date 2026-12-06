@@ -1,0 +1,3 @@
+# since 0.3.0
+third-party/BUCK  com.google.guava:guava:32.0.0-jre  library
+third-party/BUCK  org.slf4j:slf4j-api:2.0.0  library

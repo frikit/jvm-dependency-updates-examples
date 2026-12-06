@@ -1,0 +1,6 @@
+# since 0.3.0
+jeka  com.google.guava:guava:32.0.0-jre  library
+jeka  dev.jeka:jeka-core:0.11.70  build
+jeka  org.junit.jupiter:junit-jupiter:  managed
+jeka  org.junit:junit-bom:5.9.0  bom
+jeka  org.slf4j:slf4j-api:2.0.0  library

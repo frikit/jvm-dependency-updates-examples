@@ -1,0 +1,26 @@
+# Bazel with bzlmod and rules_jvm_external: jvmup reads maven.install and
+# maven.artifact without running Bazel. bazel_dep modules come from the Bazel
+# Central Registry, not Maven, and are not checked.
+module(name = "jvmup_example")
+
+bazel_dep(name = "rules_jvm_external", version = "6.7")
+
+GUAVA_VERSION = "32.0.0-jre"
+
+maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
+maven.install(
+    artifacts = [
+        "com.google.guava:guava:%s" % GUAVA_VERSION,
+        "org.slf4j:slf4j-api:2.0.0",
+        "com.fasterxml.jackson.core:jackson-databind",  # version from the BOM
+    ],
+    boms = ["com.fasterxml.jackson:jackson-bom:2.15.0"],
+    repositories = ["https://repo1.maven.org/maven2"],
+)
+maven.artifact(
+    group = "junit",
+    artifact = "junit",
+    version = "4.12",
+    testonly = True,
+)
+use_repo(maven, "maven")

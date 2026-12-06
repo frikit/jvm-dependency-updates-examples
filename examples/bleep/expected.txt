@@ -1,0 +1,7 @@
+# since 0.3.0
+bleep build  build.bleep:bleep-core_3:1.0.0-M14  build
+core  com.typesafe:config:1.4.2  library
+core  org.scala-lang:scala3-library_3:3.3.6  language
+core  org.typelevel:cats-core_3:2.9.0  library
+core-test  org.scala-lang:scala3-library_3:3.3.6  language
+core-test  org.scalameta:munit_3:0.7.29  library

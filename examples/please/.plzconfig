@@ -1,0 +1,6 @@
+; Please: jvmup reads the maven_jar rules in BUILD files.
+[please]
+version = 17.37.0
+
+[Plugin "java"]
+Target = //plugins:java

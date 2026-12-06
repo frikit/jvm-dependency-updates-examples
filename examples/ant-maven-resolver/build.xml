@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ant with Maven Resolver Ant Tasks: jvmup reads the dependency declarations. -->
+<project name="ant-resolver-example" default="resolve" xmlns:repo="antlib:org.apache.maven.resolver.ant">
+  <property name="lang3.version" value="3.12.0"/>
+  <repo:dependencies id="compile">
+    <repo:dependency coords="org.apache.commons:commons-lang3:${lang3.version}"/>
+    <repo:dependency coords="com.fasterxml.jackson.core:jackson-databind:2.15.0"/>
+    <repo:dependency groupId="org.slf4j" artifactId="slf4j-api" version="2.0.0"/>
+    <repo:dependency groupId="org.junit.jupiter" artifactId="junit-jupiter" version="5.9.0" scope="test"/>
+  </repo:dependencies>
+  <target name="resolve">
+    <repo:resolve dependenciesref="compile">
+      <repo:path refid="cp" classpath="compile"/>
+    </repo:resolve>
+  </target>
+</project>

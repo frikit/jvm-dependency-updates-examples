@@ -1,0 +1,7 @@
+# Pants: jvmup reads the jvm_artifact and scala_artifact targets in BUILD files.
+[GLOBAL]
+pants_version = "2.33.2"
+backend_packages = ["pants.backend.experimental.java", "pants.backend.experimental.scala"]
+
+[scala.version_for_resolve]
+jvm-default = "2.13.12"

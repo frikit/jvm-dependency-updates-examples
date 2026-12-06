@@ -1,0 +1,7 @@
+# since 0.2.1
+:app  com.fasterxml.jackson:jackson-bom:2.15.0  bom
+:app  org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.2.10  plugin
+:app  org.jetbrains.kotlin:kotlin-stdlib:2.2.10  language
+:app  org.junit.jupiter:junit-jupiter:5.9.0  library
+:lib  org.apache.commons:commons-lang3:3.12.0  library
+gradle wrapper  org.gradle:gradle-tooling-api:8.5  build

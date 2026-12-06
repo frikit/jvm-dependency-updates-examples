@@ -1,0 +1,10 @@
+# since 0.2.1
+app  org.apache.commons:commons-lang3:3.12.0  library
+app  org.apache.maven.plugins:maven-compiler-plugin:3.8.1  managed
+core  com.fasterxml.jackson.core:jackson-databind:2.15.0  managed
+core  com.google.guava:guava:32.0.0-jre  library
+core  org.junit.jupiter:junit-jupiter:5.9.0  managed
+multi  com.fasterxml.jackson:jackson-bom:2.15.0  managed
+multi  org.apache.maven.plugins:maven-compiler-plugin:3.8.1  plugin
+multi  org.apache.maven.plugins:maven-surefire-plugin:2.22.2  plugin
+multi  org.apache.maven:apache-maven:3.8.8  build

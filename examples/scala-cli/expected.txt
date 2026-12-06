@@ -1,0 +1,7 @@
+# since 0.3.0
+scala-cli  com.google.guava:guava:32.0.0-jre  library
+scala-cli  com.lihaoyi:os-lib_3:0.9.1  library
+scala-cli  com.lihaoyi:upickle_3:3.1.0  library
+scala-cli  org.scala-lang:scala3-library_3:3.3.6  language
+scala-cli  org.scalameta:munit_3:0.7.29  library
+scala-cli  org.typelevel:cats-core_3:2.9.0  library

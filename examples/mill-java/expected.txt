@@ -1,0 +1,6 @@
+# since 0.2.1
+app  ch.qos.logback:logback-classic:1.4.0  library
+app  com.fasterxml.jackson:jackson-bom:2.15.0  bom
+app  org.projectlombok:lombok:1.18.26  library
+app  org.slf4j:slf4j-api:1.7.36  library
+mill-build  com.lihaoyi:mill-dist:1.4.1  build

@@ -1,0 +1,8 @@
+# since 0.3.0
+example/app  cheshire:cheshire:5.11.0  library
+example/app  lambdaisland:kaocha:1.80.1274  library
+example/app  lein-ancient:lein-ancient:0.7.0  plugin
+example/app  nrepl:nrepl:1.0.0  library
+example/app  org.clojure:clojure:1.11.1  language
+example/app  org.slf4j:slf4j-api:2.0.0  library
+example/app  ring:ring-core:1.9.0  library

@@ -1,0 +1,4 @@
+# since 0.3.0
+third_party/java/BUILD  com.google.guava:guava:32.0.0-jre  library
+third_party/java/BUILD  junit:junit:4.12  library
+third_party/java/BUILD (https://repo.maven.apache.org/maven2)  com.google.code.gson:gson:2.10  library

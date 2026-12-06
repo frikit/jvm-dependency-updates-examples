@@ -1,0 +1,12 @@
+out/
+target/
+.bsp/
+.bloop/
+.metals/
+.gradle/
+build/
+.idea/
+.mill-*
+.scala-build/
+.cpcache/
+.lein-*

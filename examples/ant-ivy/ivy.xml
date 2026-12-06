@@ -1,0 +1,15 @@
+<ivy-module version="2.0">
+  <info organisation="org.example" module="ant-ivy-example"/>
+  <configurations>
+    <conf name="compile"/>
+    <conf name="test" extends="compile"/>
+  </configurations>
+  <dependencies defaultconf="compile->default">
+    <dependency org="com.google.guava" name="guava" rev="${guava.version}"/>
+    <dependency org="org.slf4j" name="slf4j-api" rev="2.0.0"/>
+    <dependency org="org.apache.commons" name="commons-lang3" rev="3.12.0"/>
+    <dependency org="junit" name="junit" rev="4.12" conf="test->default"/>
+    <!-- dynamic revision: reported as unchecked -->
+    <dependency org="commons-io" name="commons-io" rev="latest.release"/>
+  </dependencies>
+</ivy-module>

@@ -1,0 +1,10 @@
+;; Clojure CLI (tools.deps): jvmup reads this file without running clj.
+{:paths ["src"]
+ :deps {org.clojure/clojure {:mvn/version "1.11.1"}
+        ring/ring-core {:mvn/version "1.9.0"}
+        cheshire/cheshire {:mvn/version "5.11.0"} ; from Clojars
+        com.google.guava/guava {:mvn/version "32.0.0-jre"}
+        ;; checked as unchecked: no Maven version to look up
+        io.github.example/tool {:git/tag "v1.0.0" :git/sha "abc1234"}}
+ :aliases {:test {:extra-deps {lambdaisland/kaocha {:mvn/version "1.80.1274"}}}
+           :dev {:extra-deps {nrepl/nrepl {:mvn/version "1.0.0"}}}}}

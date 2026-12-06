@@ -1,0 +1,5 @@
+# since 0.3.0
+build.xml  com.fasterxml.jackson.core:jackson-databind:2.15.0  library
+build.xml  org.apache.commons:commons-lang3:3.12.0  library
+build.xml  org.junit.jupiter:junit-jupiter:5.9.0  library
+build.xml  org.slf4j:slf4j-api:2.0.0  library

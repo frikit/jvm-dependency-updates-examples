@@ -1,0 +1,6 @@
+# since 0.3.0
+maven  com.fasterxml.jackson.core:jackson-databind:  managed
+maven  com.fasterxml.jackson:jackson-bom:2.15.0  bom
+maven  com.google.guava:guava:32.0.0-jre  library
+maven  junit:junit:4.12  library
+maven  org.slf4j:slf4j-api:2.0.0  library

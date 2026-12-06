@@ -1,0 +1,6 @@
+# since 0.3.0
+ivy  com.google.guava:guava:32.0.0-jre  library
+ivy  commons-io:commons-io:latest.release  unchecked
+ivy  junit:junit:4.12  library
+ivy  org.apache.commons:commons-lang3:3.12.0  library
+ivy  org.slf4j:slf4j-api:2.0.0  library

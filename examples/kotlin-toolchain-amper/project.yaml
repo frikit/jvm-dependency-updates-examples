@@ -1,0 +1,4 @@
+# Kotlin Toolchain (formerly JetBrains Amper): jvmup reads project.yaml,
+# module.yaml and the version catalog without running the toolchain.
+modules:
+  - app

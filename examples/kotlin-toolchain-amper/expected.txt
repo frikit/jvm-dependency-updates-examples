@@ -1,0 +1,7 @@
+# since 0.3.0
+app  com.fasterxml.jackson.core:jackson-databind:  managed
+app  com.fasterxml.jackson:jackson-bom:2.15.0  bom
+app  io.ktor:ktor-client-core:2.3.0  library
+app  org.apache.commons:commons-lang3:3.12.0  library
+app  org.junit.jupiter:junit-jupiter:5.9.0  library
+app  org.postgresql:postgresql:42.6.0  library

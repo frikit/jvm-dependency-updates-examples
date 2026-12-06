@@ -1,0 +1,7 @@
+# since 0.2.1
+project (sbt build)  org.scala-sbt:sbt:2.1.1  build
+project (sbt build)  org.scalameta:sbt-scalafmt_sbt2_3:2.5.6  plugin
+sbt2-scala3  com.softwaremill.sttp.client3:core_3:3.8.15  library
+sbt2-scala3  org.scala-lang:scala3-library_3:3.3.1  language
+sbt2-scala3  org.scalameta:munit_3:1.0.0-M10  library
+sbt2-scala3  org.typelevel:cats-effect_3:3.5.0  library

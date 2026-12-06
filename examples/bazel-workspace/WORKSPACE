@@ -1,0 +1,10 @@
+# Bazel with a WORKSPACE file and rules_jvm_external's maven_install.
+load("@rules_jvm_external//:defs.bzl", "maven_install")
+
+maven_install(
+    artifacts = [
+        "com.google.code.gson:gson:2.10",
+        "io.grpc:grpc-core:jar:1.56.0",
+    ],
+    repositories = ["https://repo1.maven.org/maven2"],
+)

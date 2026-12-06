@@ -1,0 +1,6 @@
+# since 0.3.0
+hello.java  com.google.guava:guava:32.0.0-jre  library
+hello.java  info.picocli:picocli:4.7.0  library
+hello.java  org.slf4j:slf4j-simple:2.0.0  library
+report.java  com.fasterxml.jackson.core:jackson-databind:  managed
+report.java  com.fasterxml.jackson:jackson-bom:2.15.0  bom

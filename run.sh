@@ -1,0 +1,92 @@
+#!/bin/sh
+# Checks jvmup against every example.
+#
+# For each examples/<name>/ it compares what `jvmup export` reads with
+# examples/<name>/expected.txt, then runs `jvmup check` and fails on lookup
+# errors or dependencies missing from their repositories.
+#
+# Usage: ./run.sh [--all] [--update] [name...]
+#   --all     also run examples newer than the installed jvmup ("# since")
+#   --update  rewrite expected.txt from the current output (review the diff!)
+#   JVMUP     the binary to test (default: jvmup on PATH)
+set -eu
+
+JVMUP=${JVMUP:-jvmup}
+all=false
+update=false
+while [ $# -gt 0 ]; do
+	case $1 in
+	--all) all=true ;;
+	--update) update=true ;;
+	--) shift; break ;;
+	-*) echo "unknown option $1" >&2; exit 2 ;;
+	*) break ;;
+	esac
+	shift
+done
+
+cd "$(dirname "$0")"
+if [ $# -eq 0 ]; then
+	set -- $(ls examples)
+fi
+
+installed=$("$JVMUP" version | awk '{print $2}')
+echo "Testing $("$JVMUP" version)"
+
+# newer A B: true when version A is newer than version B.
+newer() {
+	[ "$1" != "$2" ] && [ "$(printf '%s\n%s\n' "$1" "$2" | sort -V | tail -n 1)" = "$1" ]
+}
+
+# One line per declared dependency: module, coordinate and how it is checked.
+declared() {
+	"$JVMUP" export "$1" | jq -r '
+		.modules[] as $m | $m.dependencies[] |
+		[$m.name, "\(.group):\(.artifact):\(.version)",
+		 (if .unchecked then "unchecked" elif .managedBy then "managed" else (.kind // "library") end)]
+		| join("  ")' | LC_ALL=C sort
+}
+
+failed=""
+ran=0
+for name in "$@"; do
+	dir=examples/$name
+	expected=$dir/expected.txt
+	since=$(sed -n 's/^# since //p' "$expected" 2>/dev/null | head -n 1)
+	if ! $all && ! $update && [ -n "$since" ] && newer "$since" "$installed"; then
+		echo "-- $name: skipped (needs jvmup $since)"
+		continue
+	fi
+	ran=$((ran + 1))
+	echo "-- $name"
+	actual=$(mktemp)
+	if ! declared "$dir" > "$actual"; then
+		echo "   export failed"
+		failed="$failed $name"
+		rm -f "$actual"
+		continue
+	fi
+	if $update; then
+		{ [ -n "$since" ] && echo "# since $since"; cat "$actual"; } > "$expected"
+	elif ! grep -v '^#' "$expected" | diff -u - "$actual"; then
+		echo "   export differs from $expected"
+		failed="$failed $name"
+		rm -f "$actual"
+		continue
+	fi
+	rm -f "$actual"
+	report=$("$JVMUP" check "$dir" --format json --no-color) || [ $? -eq 1 ]
+	problems=$(printf '%s' "$report" | jq -r '.errors[], (.results[] | select(.status == "missing") | "missing: \(.dependency.group):\(.dependency.artifact):\(.dependency.version)")')
+	if [ -n "$problems" ]; then
+		printf '%s\n' "$problems" | sed 's/^/   /'
+		failed="$failed $name"
+		continue
+	fi
+	printf '%s' "$report" | jq -r '"   \(.summary.outdated) outdated, \(.summary.current) current, \(.summary.unchecked) unchecked, \(.summary.managed) managed"'
+done
+
+if [ -n "$failed" ]; then
+	echo "FAILED:$failed"
+	exit 1
+fi
+echo "OK: $ran examples"

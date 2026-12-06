@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ant with Ivy: jvmup reads ivy.xml, ivysettings.xml and these properties. -->
+<project name="ant-ivy-example" default="resolve" xmlns:ivy="antlib:org.apache.ivy.ant">
+  <property name="guava.version" value="32.0.0-jre"/>
+  <target name="resolve">
+    <ivy:retrieve/>
+  </target>
+</project>

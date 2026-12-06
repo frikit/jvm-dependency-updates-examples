@@ -1,0 +1,8 @@
+# since 0.3.0
+clojure-deps  cheshire:cheshire:5.11.0  library
+clojure-deps  com.google.guava:guava:32.0.0-jre  library
+clojure-deps  io.github.example:tool:v1.0.0  unchecked
+clojure-deps  lambdaisland:kaocha:1.80.1274  library
+clojure-deps  nrepl:nrepl:1.0.0  library
+clojure-deps  org.clojure:clojure:1.11.1  language
+clojure-deps  ring:ring-core:1.9.0  library

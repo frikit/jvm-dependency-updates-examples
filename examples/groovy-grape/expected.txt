@@ -1,0 +1,4 @@
+# since 0.3.0
+report.groovy  commons-io:commons-io:2.11.0  library
+report.groovy  org.apache.commons:commons-csv:1.9.0  library
+report.groovy  org.yaml:snakeyaml:2.0  library

@@ -1,0 +1,11 @@
+product: jvm/app
+
+dependencies:
+  - io.ktor:ktor-client-core:2.3.0
+  - org.postgresql:postgresql:42.6.0: runtime-only
+  - $libs.commons.lang3
+  - bom: com.fasterxml.jackson:jackson-bom:2.15.0
+  - com.fasterxml.jackson.core:jackson-databind
+
+test-dependencies:
+  - org.junit.jupiter:junit-jupiter:5.9.0

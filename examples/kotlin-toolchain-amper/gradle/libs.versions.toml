@@ -1,0 +1,5 @@
+[versions]
+commons = "3.12.0"
+
+[libraries]
+commons-lang3 = { module = "org.apache.commons:commons-lang3", version.ref = "commons" }

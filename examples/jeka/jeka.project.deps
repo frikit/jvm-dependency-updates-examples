@@ -1,0 +1,9 @@
+[version]
+org.junit:junit-bom:5.9.0@pom
+
+[compile]
+com.google.guava:guava:${guava.version}
+org.slf4j:slf4j-api:2.0.0
+
+[test]
+org.junit.jupiter:junit-jupiter

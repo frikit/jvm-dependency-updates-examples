@@ -1,0 +1,9 @@
+# since 0.2.1
+core  com.google.guava:guava:32.0.0-jre  library
+core  org.scala-lang:scala-library:2.13.12  language
+core  org.scalameta:munit_2.13:0.7.29  library
+core  org.typelevel:cats-core_2.13:2.9.0  library
+project (sbt build)  org.scala-sbt:sbt:1.9.9  build
+project (sbt build)  org.scalameta:sbt-scalafmt_2.12_1.0:2.5.0  plugin
+root  org.scala-lang:scala-library:2.13.12  language
+root  org.slf4j:slf4j-api:1.7.36  library

@@ -1,0 +1,12 @@
+# Buck2: jvmup reads mvn: URLs in remote_file and http_file rules.
+remote_file(
+    name = "guava.jar",
+    url = "mvn:com.google.guava:guava:jar:32.0.0-jre",
+    sha1 = "0000000000000000000000000000000000000000",
+)
+
+remote_file(
+    name = "slf4j-api.jar",
+    url = "mvn:https://repo1.maven.org/maven2:org.slf4j:slf4j-api:jar:2.0.0",
+    sha1 = "0000000000000000000000000000000000000000",
+)

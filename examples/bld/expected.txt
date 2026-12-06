@@ -1,0 +1,5 @@
+# since 0.3.0
+bld  com.uwyn.rife2:bld:2.2.0  build
+src/bld/java/com/example/AppBuild.java  com.google.guava:guava:32.0.0-jre  library
+src/bld/java/com/example/AppBuild.java  com.uwyn.rife2:rife2:1.6.0  library
+src/bld/java/com/example/AppBuild.java  org.junit.jupiter:junit-jupiter:5.9.0  library
