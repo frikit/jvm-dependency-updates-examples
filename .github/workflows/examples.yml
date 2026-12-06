@@ -43,15 +43,23 @@ jobs:
           eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
           brew install frikit/tap/jvmup
           echo "$(brew --prefix)/bin" >> "$GITHUB_PATH"
+      - name: Check out jvmup main
+        if: matrix.jvmup == 'main'
+        uses: actions/checkout@v7
+        with:
+          repository: frikit/jvm-dependency-updates
+          ref: main
+          path: jvmup-src
       - if: matrix.jvmup == 'main'
         uses: actions/setup-go@v7
         with:
-          go-version: stable
-      - name: Install jvmup from main
+          go-version-file: jvmup-src/go.mod
+          cache-dependency-path: jvmup-src/go.mod
+      - name: Build jvmup from main
         if: matrix.jvmup == 'main'
         run: |
-          # direct: the module proxy may still serve an older commit of main.
-          GOPROXY=direct GOBIN="$HOME/.local/bin" go install github.com/frikit/jvm-dependency-updates/cmd/jvmup@main
+          (cd jvmup-src && go build -o "$HOME/.local/bin/jvmup" ./cmd/jvmup)
+          rm -rf jvmup-src
       - name: Run the examples
         run: |
           if [ "${{ matrix.jvmup }}" = main ]; then ./run.sh --all; else ./run.sh; fi
