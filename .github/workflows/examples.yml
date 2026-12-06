@@ -50,7 +50,8 @@ jobs:
       - name: Install jvmup from main
         if: matrix.jvmup == 'main'
         run: |
-          GOBIN="$HOME/.local/bin" go install github.com/frikit/jvm-dependency-updates/cmd/jvmup@main
+          # direct: the module proxy may still serve an older commit of main.
+          GOPROXY=direct GOBIN="$HOME/.local/bin" go install github.com/frikit/jvm-dependency-updates/cmd/jvmup@main
       - name: Run the examples
         run: |
           if [ "${{ matrix.jvmup }}" = main ]; then ./run.sh --all; else ./run.sh; fi

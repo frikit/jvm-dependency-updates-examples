@@ -77,6 +77,25 @@ for name in "$@"; do
 	rm -f "$actual"
 	report=$("$JVMUP" check "$dir" --format json --no-color) || [ $? -eq 1 ]
 	problems=$(printf '%s' "$report" | jq -r '.errors[], (.results[] | select(.status == "missing") | "missing: \(.dependency.group):\(.dependency.artifact):\(.dependency.version)")')
+	# Everything not marked unchecked in expected.txt must have been checked.
+	planned=$(grep -v '^#' "$expected" | awk -F'  ' '$3 == "unchecked" {print $1 "  " $2}' | LC_ALL=C sort -u)
+	found=$(printf '%s' "$report" | jq -r '.results[] | select(.status == "unchecked") | "\(.module)  \(.dependency.group):\(.dependency.artifact):\(.dependency.version)"' | LC_ALL=C sort -u)
+	extra=""
+	if [ -n "$found" ]; then
+		patterns=$(mktemp)
+		printf '%s\n' "$planned" | sed '/^$/d' > "$patterns"
+		if [ -s "$patterns" ]; then
+			extra=$(printf '%s\n' "$found" | grep -v -x -F -f "$patterns" || true)
+		else
+			extra=$found
+		fi
+		rm -f "$patterns"
+	fi
+	if [ -n "$extra" ]; then
+		problems="$problems
+$(printf '%s\n' "$extra" | sed 's/^/unchecked: /')"
+	fi
+	problems=$(printf '%s' "$problems" | sed '/^$/d')
 	if [ -n "$problems" ]; then
 		printf '%s\n' "$problems" | sed 's/^/   /'
 		failed="$failed $name"
