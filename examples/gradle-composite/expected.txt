@@ -1,0 +1,8 @@
+# since 0.4.0
+:app  com.example:core:1.0  unchecked
+:app  org.apache.commons:commons-lang3:3.12.0  library
+:build-logic  com.github.ben-manes:gradle-versions-plugin:0.52.0  library
+:buildSrc  commons-io:commons-io:2.15.0  library
+:libs:buildSrc  org.slf4j:slf4j-api:2.0.0  library
+:libs:core  com.google.guava:guava:32.0.0-jre  library
+:unused  org.yaml:snakeyaml:2.0  library

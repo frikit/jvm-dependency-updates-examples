@@ -1,0 +1,8 @@
+plugins {
+    id 'composite.java'
+}
+
+dependencies {
+    implementation 'com.example:core:1.0'
+    implementation 'org.apache.commons:commons-lang3:3.12.0'
+}

@@ -27,9 +27,11 @@ other example is read from its files, so `jvmup` alone is enough.
 |---|---|---|---|
 | [maven-java-multimodule](examples/maven-java-multimodule) | Maven | Java | parent POM, modules, properties, a BOM, plugins, the Maven wrapper |
 | [maven-spring-boot](examples/maven-spring-boot) | Maven | Java | Spring Boot parent; versions managed by it |
+| [maven-plugin-inputs](examples/maven-plugin-inputs) | Maven | Java | plugin `<dependencies>`, `annotationProcessorPaths`, `.mvn/extensions.xml`, an active profile |
 | [gradle-groovy-dsl](examples/gradle-groovy-dsl) | Gradle (Groovy DSL) | Java | `build.gradle`, plugins, the buildscript classpath |
 | [gradle-kotlin-dsl](examples/gradle-kotlin-dsl) | Gradle (Kotlin DSL) | Kotlin | subprojects, version catalog, a platform, the Gradle wrapper |
-| [sbt1-scala2](examples/sbt1-scala2) | sbt 1 | Scala 2.13 | modules, sbt plugins, the sbt version |
+| [gradle-composite](examples/gradle-composite) | Gradle (composite) | Java | included builds (`build-logic`, a library build), `buildSrc`, a dependency built by an included build (unchecked) |
+| [sbt1-scala2](examples/sbt1-scala2) | sbt 1 | Scala 2.13 | modules, sbt plugins, the sbt version, the scalafmt version |
 | [sbt2-scala3](examples/sbt2-scala3) | sbt 2 | Scala 3 | the same on sbt 2 |
 | [mill-scala](examples/mill-scala) | Mill | Scala | modules, Mill plugins, the Mill version |
 | [mill-java](examples/mill-java) | Mill | Java | a Java module |

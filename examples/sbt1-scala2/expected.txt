@@ -5,5 +5,6 @@ core  org.scalameta:munit_2.13:0.7.29  library
 core  org.typelevel:cats-core_2.13:2.9.0  library
 project (sbt build)  org.scala-sbt:sbt:1.9.9  build
 project (sbt build)  org.scalameta:sbt-scalafmt_2.12_1.0:2.5.0  plugin
+project (sbt build)  org.scalameta:scalafmt-core_2.13:3.7.17  build  since 0.4.0
 root  org.scala-lang:scala-library:2.13.12  language
 root  org.slf4j:slf4j-api:1.7.36  library
