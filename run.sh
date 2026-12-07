@@ -41,8 +41,11 @@ newer() {
 # One line per declared dependency: module, coordinate and how it is checked.
 declared() {
 	"$JVMUP" export "$1" | jq -r '
-		.modules[] as $m | $m.dependencies[] |
-		[$m.name, "\(.group):\(.artifact):\(.version)",
+		.modules[] as $m |
+		(($m.dependencies[] | [$m.name, .]),
+		 ($m.crossBuilds[]? as $c | $c.dependencies[] | ["\($m.name) (Scala \($c.scalaVersion))", .]))
+		| .[0] as $name | .[1] |
+		[$name, "\(.group):\(.artifact):\(.version)",
 		 (if .unchecked then "unchecked" elif .managedBy then "managed" else (.kind // "library") end)]
 		| join("  ")' | LC_ALL=C sort
 }
