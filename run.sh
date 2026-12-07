@@ -46,7 +46,7 @@ declared() {
 		 ($m.crossBuilds[]? as $c | $c.dependencies[] | ["\($m.name) (Scala \($c.scalaVersion))", .]))
 		| .[0] as $name | .[1] |
 		[$name, "\(.group):\(.artifact):\(.version)",
-		 (if .unchecked then "unchecked" elif .managedBy then "managed" else (.kind // "library") end)]
+		 (if (.uncheckedReason // .unchecked) then "unchecked" elif .managedBy then "managed" else (.kind // "library") end)]
 		| join("  ")' | LC_ALL=C sort
 }
 
@@ -125,7 +125,7 @@ $(printf '%s\n' "$extra" | sed 's/^/unchecked: /')"
 		failed="$failed $name"
 		continue
 	fi
-	printf '%s' "$report" | jq -r '"   \(.summary.outdated) outdated, \(.summary.current) current, \(.summary.unchecked) unchecked, \(.summary.managed) managed"'
+	printf '%s' "$report" | jq -r '"   \(.summary.outdated) outdated, \(.summary.current) current, \(.summary.unchecked) unchecked, \(.summary.missing // 0) missing, \(.summary.managed) managed"'
 done
 
 if [ -n "$failed" ]; then
