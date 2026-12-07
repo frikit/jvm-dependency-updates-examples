@@ -31,6 +31,9 @@ other example is read from its files, so `jvmup` alone is enough.
 | [gradle-groovy-dsl](examples/gradle-groovy-dsl) | Gradle (Groovy DSL) | Java | `build.gradle`, plugins, the buildscript classpath |
 | [gradle-kotlin-dsl](examples/gradle-kotlin-dsl) | Gradle (Kotlin DSL) | Kotlin | subprojects, version catalog, a platform, the Gradle wrapper |
 | [gradle-composite](examples/gradle-composite) | Gradle (composite) | Java | included builds (`build-logic`, a library build), `buildSrc`, a dependency built by an included build (unchecked) |
+| [gradle-content](examples/gradle-content) | Gradle | Java | repository content filters: `exclusiveContent` for Google's Maven, an `excludeGroup` on Central |
+| [gradle-substitution](examples/gradle-substitution) | Gradle | Java | `dependencySubstitution`: a module built by a project (unchecked), a module replaced by another, a version-only rule |
+| [gradle-suites](examples/gradle-suites) | Gradle | Java | JVM test suites with `useJUnitJupiter`, `useKotlinTest`, `useSpock`, `useJUnit` and suite dependencies |
 | [sbt1-scala2](examples/sbt1-scala2) | sbt 1 | Scala 2.13 | modules, sbt plugins, the sbt version, the scalafmt version |
 | [sbt2-scala3](examples/sbt2-scala3) | sbt 2 | Scala 3 | the same on sbt 2 |
 | [mill-scala](examples/mill-scala) | Mill | Scala | modules, Mill plugins, the Mill version |

@@ -1,0 +1,13 @@
+rootProject.name = 'gradle-content'
+
+dependencyResolutionManagement {
+    repositories {
+        exclusiveContent {
+            forRepository { google() }
+            filter { includeGroupAndSubgroups('androidx') }
+        }
+        mavenCentral {
+            content { excludeGroup('com.example.internal') }
+        }
+    }
+}

@@ -1,0 +1,7 @@
+# since 0.5.0
+:  com.google.guava:guava:32.0.0-jre  library
+:  junit:junit:4.13.1  library
+:  org.jetbrains.kotlin:kotlin-test-junit5:2.0.0  library
+:  org.junit.jupiter:junit-jupiter:5.10.0  library
+:  org.slf4j:slf4j-simple:2.0.0  library
+:  org.spockframework:spock-core:2.3-groovy-4.0  library

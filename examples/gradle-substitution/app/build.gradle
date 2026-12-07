@@ -1,0 +1,20 @@
+plugins {
+    id 'java'
+}
+
+configurations.all {
+    resolutionStrategy.dependencySubstitution {
+        // Built here: jvmup reports it as unchecked instead of missing.
+        substitute module('com.example:lib') using project(':lib')
+        // Replaced by another module: that module is checked instead.
+        substitute module('commons-logging:commons-logging') using module('org.slf4j:jcl-over-slf4j:2.0.0')
+        // Only the version changes, like a force: the declaration stays.
+        substitute module('commons-io:commons-io') using module('commons-io:commons-io:2.15.0')
+    }
+}
+
+dependencies {
+    implementation 'com.example:lib:1.0'
+    implementation 'commons-logging:commons-logging:1.2'
+    implementation 'commons-io:commons-io:2.11.0'
+}

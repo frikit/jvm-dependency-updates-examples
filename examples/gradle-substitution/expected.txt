@@ -1,0 +1,6 @@
+# since 0.5.0
+:app  com.example:lib:1.0  unchecked
+:app  commons-io:commons-io:2.11.0  library
+:app  commons-logging:commons-logging:1.2  unchecked
+:app  org.slf4j:jcl-over-slf4j:2.0.0  library
+:lib  joda-time:joda-time:2.10  library
