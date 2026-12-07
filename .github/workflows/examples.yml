@@ -33,7 +33,7 @@ jobs:
       - name: Install Mill
         run: |
           mkdir -p "$HOME/.local/bin"
-          curl -fsSL -o "$HOME/.local/bin/mill" \
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 10 -o "$HOME/.local/bin/mill" \
             "https://repo1.maven.org/maven2/com/lihaoyi/mill-dist/${MILL_VERSION}/mill-dist-${MILL_VERSION}-mill.sh"
           chmod +x "$HOME/.local/bin/mill"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
